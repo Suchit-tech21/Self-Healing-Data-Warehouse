@@ -1,0 +1,15 @@
+customer_id,customer_name,quantity,price
+1001,Aarav,5,120.0
+1002,Isha,3,80.0
+1003,Rohan,-2,150.0
+1004,,4,95.0
+1005,Neha,2,-50.0
+1005,Neha,2,-50.0
+1006,Kabir,abc,110.0
+1007,Meera,1,wrong
+BAD_ID,Vikram,6,130.0
+1009,Priya,,75.0
+1010,Amit,50,28000.0
+1011,Sara,4,105.0
+1012,Dev,3,90.0
+1013,Nisha,2,115.0

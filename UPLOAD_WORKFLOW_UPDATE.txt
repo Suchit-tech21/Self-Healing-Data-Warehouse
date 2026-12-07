@@ -1,0 +1,18 @@
+CSV UPLOAD CONFIRMATION WORKFLOW UPDATE
+
+What changed:
+1. Selecting a .csv file now opens an upload confirmation dialog instead of immediately running the pipeline.
+2. The dialog displays the filename, file type, approximate file size, detected data-row count, and column count.
+3. The pipeline starts only after the user clicks "Okay, run pipeline".
+4. Cancel closes the dialog and does not send the file to the pipeline endpoint.
+5. While the existing synchronous pipeline request is running, the dialog shows a running indicator and disables the action buttons.
+6. On success, the existing dashboard refreshes and the user is directed to Approval & Preview. Existing approval-first warehouse loading is unchanged.
+7. The sample pipeline buttons continue to work as before.
+
+Files modified:
+- frontend/index.html
+- frontend/script.js
+- frontend/style.css
+
+Implementation note:
+The existing backend pipeline endpoint and data-processing stages were retained. The selected file is submitted to /api/run only after confirmation. The progress indicator reflects that the existing request is running; it does not claim to provide per-stage live progress because the current backend endpoint returns the completed run response synchronously.

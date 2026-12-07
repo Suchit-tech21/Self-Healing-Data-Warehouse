@@ -1,0 +1,15 @@
+product_id,product_name,stock_quantity,unit_price,warehouse
+P001,Laptop,12,55000.0,Warehouse A
+P002,Mouse,45,800.0,Warehouse A
+P003,Keyboard,30,1500.0,Warehouse B
+P004,Monitor,8,12000.0,Warehouse B
+P005,Headphones,,2200.0,Warehouse A
+P006,Webcam,15,-500.0,Warehouse A
+P007,USB Hub,many,900.0,Warehouse C
+P008,SSD,20,4500.0,Warehouse C
+P009,RAM,18,3200.0,Warehouse B
+P010,SSD,20,4500.0,Warehouse C
+P011,Chair,14,6500.0,Warehouse A
+P012,Desk,10,9000.0,Warehouse B
+P013,,7,1800.0,Warehouse C
+P014,Printer,5,15000.0,Warehouse A

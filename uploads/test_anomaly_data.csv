@@ -1,0 +1,13 @@
+Order_ID,Name,Category,Salary,Quantity,City
+101,Amit,Electronics,25000,2,Mumbai
+102,Priya,Furniture,18000,1,Pune
+103,Rahul,Grocery,2500,5,Nashik
+104,Sneha,Electronics,abc,2,Nagpur
+105,Vikas,Furniture,22000,-3,Pune
+106,Anita,Grocery,3200,4,Mumbai
+107,Rohan,27000,3,1,Thane
+108,Neha,Electronics,28000,2,Mumbai
+109,Kiran,Furniture,19500,1,Pune
+110,Sonal,Grocery,999999,2,Nashik
+111,Raj,Electronics,,2,Mumbai
+112,4500,Furniture,21000,1,Pune

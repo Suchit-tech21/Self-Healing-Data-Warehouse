@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHDW • Self-Healing Data Warehouse</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">SH</div><div><strong>Self-Healing</strong><span>Data Warehouse</span></div></div>
+    <div class="workspace">CONTROL CENTER</div>
+    <nav id="nav">
+      <button class="nav-item active" data-page="dashboard"><span>◈</span>Dashboard</button>
+      <button class="nav-item" data-page="pipeline"><span>↻</span>Pipeline</button>
+      <button class="nav-item" data-page="quality"><span>✓</span>Data Quality</button>
+      <button class="nav-item" data-page="anomalies"><span>⌁</span>AI Anomalies</button>
+      <button class="nav-item" data-page="healing"><span>✦</span>Self-Healing</button>
+      <button class="nav-item" data-page="warehouse"><span>▦</span>Warehouse</button>
+      <button class="nav-item" data-page="history"><span>◷</span>Recovery History</button>
+      <button class="nav-item" data-page="approval"><span>✓</span>Approval & Preview</button>
+      <button class="nav-item" data-page="lineage"><span>⌘</span>Data Lineage</button>
+      <button class="nav-item" data-page="operations"><span>⚙</span>Operations & Monitoring</button>
+      <button class="nav-item" data-page="marksheets"><span>▤</span>SmartMark AI</button>
+    </nav>
+    <div class="sidebar-footer"><div class="live-dot"></div><div><b>System Online</b><small>Local execution mode</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">AUTONOMOUS DATA OPERATIONS</div><h1 id="page-title">Control Center</h1></div><div class="top-actions"><div class="health-pill"><i></i><span id="health">Checking services…</span></div><button class="ghost" id="resetBtn">Reset demo</button></div></header>
+
+    <section class="content" id="content">
+      <div id="dashboard" class="page active-page">
+        <div class="hero"><div><div class="eyebrow">SELF-HEALING PIPELINE</div><h2>Detect. Explain. Repair. Verify.</h2><p>Upload operational data and let the platform validate quality, detect ML anomalies, identify root causes, apply safe repairs, verify the result, and load the cleaned records.</p></div><div class="hero-actions"><button class="primary" id="sampleBtn">Run sample pipeline <span>→</span></button><label class="upload"><input type="file" id="fileInput" accept=".csv"><span>Upload CSV</span></label></div></div>
+        <div class="cards" id="metricCards"></div>
+        <div class="grid-two"><div class="panel"><div class="panel-head"><div><h3>Pipeline health</h3><p>Latest execution stage status</p></div><span class="badge" id="runBadge">NO RUN</span></div><div id="stageList" class="stages"></div></div><div class="panel"><div class="panel-head"><div><h3>Quality movement</h3><p>Before and after automated healing</p></div></div><div class="quality-visual"><div class="score-block"><span>BEFORE</span><strong id="qBefore">—</strong></div><div class="arrow">→</div><div class="score-block after"><span>AFTER</span><strong id="qAfter">—</strong></div></div><div class="progress"><i id="qualityBar"></i></div><div class="quality-note" id="qualityNote">Run the pipeline to generate quality telemetry.</div></div></div>
+      </div>
+
+      <div id="pipeline" class="page"><div class="page-head"><div><h2>Pipeline orchestration</h2><p>Eight controlled stages from ingestion to warehouse persistence.</p></div><button class="primary" id="sampleBtn2">Run pipeline</button></div><div class="pipeline-board" id="pipelineBoard"></div></div>
+
+      <div id="quality" class="page"><div class="page-head"><div><h2>Data quality</h2><p>Rule-based validation findings from the latest and previous runs.</p></div></div><div class="panel table-panel"><table><thead><tr><th>Issue</th><th>Column</th><th>Severity</th><th>Message</th><th>Status</th></tr></thead><tbody id="issuesTable"></tbody></table></div></div>
+
+      <div id="anomalies" class="page"><div class="page-head"><div><h2>AI anomaly monitor</h2><p>Isolation Forest observations that require investigation rather than blind modification.</p></div></div><div class="panel table-panel"><table><thead><tr><th>Row</th><th>Score</th><th>Decision</th><th>Record</th></tr></thead><tbody id="anomaliesTable"></tbody></table></div></div>
+
+      <div id="healing" class="page"><div class="page-head"><div><h2>Self-healing actions</h2><p>Every proposed repair is recorded with its strategy, status, and confidence.</p></div></div><div class="cards compact" id="healingCards"></div><div class="panel table-panel"><table><thead><tr><th>Issue</th><th>Column</th><th>Action</th><th>Status</th><th>Confidence</th></tr></thead><tbody id="healingTable"></tbody></table></div></div>
+
+      <div id="warehouse" class="page"><div class="page-head"><div><h2>Warehouse records</h2><p>Validated records loaded after the healing and verification stages.</p></div></div><div class="panel table-panel"><table><thead><tr><th>ID</th><th>Run</th><th>Hash</th><th>Record</th><th>Status</th></tr></thead><tbody id="warehouseTable"></tbody></table></div></div>
+
+      <div id="history" class="page"><div class="page-head"><div><h2>Recovery history</h2><p>Auditable execution history across pipeline runs.</p></div></div><div class="panel table-panel"><table><thead><tr><th>Run</th><th>File</th><th>Status</th><th>Records</th><th>Quality</th><th>Healed</th><th>Started</th><th>Action</th></tr></thead><tbody id="runsTable"></tbody></table></div></div>
+      <div id="approval" class="page"><div class="page-head"><div><h2>Approval & data preview</h2><p>Review proposed repairs before they are committed to the warehouse.</p></div></div><div id="pendingRuns"></div><div class="grid-two"><div class="panel table-panel"><div class="panel-head"><div><h3>Before repair</h3><p>Original input preview</p></div></div><table><tbody id="beforePreview"></tbody></table></div><div class="panel table-panel"><div class="panel-head"><div><h3>Proposed after repair</h3><p>Changes are not committed until approved</p></div></div><table><tbody id="afterPreview"></tbody></table></div></div><div class="panel" style="padding:18px;margin-top:16px"><h3>Schema drift analysis</h3><pre id="schemaDrift" class="record" style="white-space:pre-wrap;max-width:none">No proposal selected.</pre></div></div>
+      <div id="lineage" class="page"><div class="page-head"><div><h2>Data lineage & audit</h2><p>Trace warehouse records to their source file and transformation run.</p></div></div><div class="panel table-panel"><table><thead><tr><th>Run</th><th>Source</th><th>Source row</th><th>Record hash</th><th>Created</th><th>Status</th></tr></thead><tbody id="lineageTable"></tbody></table></div></div>
+      <div id="operations" class="page"><div class="page-head"><div><h2>Operations & monitoring</h2><p>Manage recurring ingestion, service health, retries and recoverable database backups.</p></div><button class="primary" id="backupBtn">Create database backup</button></div><div class="cards compact" id="opsMetrics"></div><div class="grid-two"><div class="panel" style="padding:18px"><h3>Create scheduled ingestion</h3><p>Scheduled jobs create proposals only. A person must still approve warehouse writes.</p><label>Job name</label><input id="scheduleName" value="Daily sample ingestion"><label>Project-relative CSV path</label><input id="schedulePath" value="data/sample_sales.csv"><label>Interval (minutes, minimum 5)</label><input id="scheduleInterval" type="number" min="5" max="10080" value="60"><button class="primary" id="createSchedule">Create schedule</button></div></div><div class="panel table-panel" style="margin-top:18px"><h3>Scheduled jobs</h3><table><thead><tr><th>Name</th><th>Source</th><th>Every</th><th>Next run</th><th>Last run</th><th>Action</th></tr></thead><tbody id="scheduleTable"></tbody></table></div></div>
+      <div id="marksheets" class="page">
+        <div class="page-head"><div><h2>SmartMark AI · Marksheet to Excel</h2><p>Extract student details and subject marks from multiple marksheet PDFs, Word files or photos, review uncertain values, then export a workbook.</p></div></div>
+        <div class="panel" style="padding:20px;margin-bottom:16px"><div class="eyebrow">DOCUMENT INTELLIGENCE</div><h3 style="margin:8px 0">Upload marksheets (PDF, Word or photo)</h3><p>Supported: PDF, DOCX, JPG, JPEG, PNG, TIFF and BMP. Digital PDF/Word files are read directly; scanned files and photos use OCR, so use clear, upright pages.</p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px"><input type="file" id="marksheetFiles" accept=".pdf,.docx,.jpg,.jpeg,.png,.tif,.tiff,.bmp" multiple><button class="primary" id="extractMarksheets">Extract student data</button><span id="marksheetStatus" class="tag">OCR requires Tesseract installed on this computer</span></div></div>
+        <div class="panel" style="padding:18px;margin-bottom:16px"><div class="panel-head" style="padding:0 0 14px"><div><h3>Review extracted records</h3><p>Every field is editable. Verify marks against the original images before exporting.</p></div><input id="marksheetClassName" placeholder="Workbook name / class (e.g. Class_10_A)" value="Class_Results" style="max-width:260px"></div><div class="table-panel"><table><thead><tr><th>Source</th><th>Roll No.</th><th>Student Name</th><th>Class</th><th>Division</th><th>Subject marks (JSON)</th><th>Total</th><th>Percentage</th><th>Result</th><th>Confidence</th><th>Warnings</th></tr></thead><tbody id="marksheetRows"><tr><td colspan="11">Upload marksheet photos to begin.</td></tr></tbody></table></div><div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="primary" id="exportMarksheets" disabled>Review & download Excel</button></div></div>
+        <div class="panel" style="padding:18px"><h3>Accuracy safeguards</h3><p>OCR values are suggestions, not verified facts. Low-confidence fields, duplicate roll numbers, marks outside the configured range, and total mismatches must be checked by the teacher. No student result is silently changed.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="uploadModal" class="modal-backdrop" hidden>
+  <section class="upload-dialog" role="dialog" aria-modal="true" aria-labelledby="uploadDialogTitle">
+    <div class="dialog-icon">✓</div><div class="eyebrow">UPLOAD COMPLETE</div>
+    <h2 id="uploadDialogTitle">CSV file uploaded successfully</h2>
+    <p class="dialog-copy">Your file is ready. The pipeline has not started yet.</p>
+    <div class="file-summary">
+      <div><span>File name</span><strong id="uploadedFileName">—</strong></div><div><span>File type</span><strong>CSV</strong></div>
+      <div><span>Data rows</span><strong id="uploadedFileRows">—</strong></div><div><span>Columns</span><strong id="uploadedFileColumns">—</strong></div>
+      <div><span>File size</span><strong id="uploadedFileSize">—</strong></div>
+    </div>
+    <div id="uploadRunProgress" class="run-progress" hidden><div class="spinner"></div><div><strong>Pipeline is running</strong><small>Processing your CSV through the project workflow…</small></div></div>
+    <div class="dialog-actions"><button id="cancelUploadBtn" class="ghost" type="button">Cancel</button><button id="confirmUploadBtn" class="primary" type="button">Okay, run pipeline →</button></div>
+  </section>
+</div>
+<script src="/static/script.js"></script>
+</body>
+</html>

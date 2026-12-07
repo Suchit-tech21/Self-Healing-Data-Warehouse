@@ -1,0 +1,13 @@
+customer_id,customer_name,product,quantity,price
+1,Rahul,Laptop,1,55000
+2,Amit,Mouse,2,800
+3,,Keyboard,1,1500
+4,Neha,Monitor,1,12000
+5,Rohit,Headphones,2,2500
+6,Anjali,Laptop,1,55000
+6,Anjali,Laptop,1,55000
+7,Vikas,Mouse,3,800
+8,Meena,Keyboard,1,1500
+9,Arjun,Monitor,1,12000
+10,Kiran,Headphones,1,2500
+11,Ravi,Laptop,-5,55000

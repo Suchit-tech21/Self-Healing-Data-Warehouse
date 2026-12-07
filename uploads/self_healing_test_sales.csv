@@ -1,0 +1,16 @@
+customer_id,customer_name,city,quantity,price,sale_date
+1001,Rahul,Pune,5,2500,2026-09-01
+1002,Priya,Mumbai,3,1800,2026-09-02
+1003,,Nashik,7,3200,2026-09-03
+1004,Amit,Pune,-2,1500,2026-09-03
+1005,Sneha,Nagpur,4,-900,2026-09-04
+1006,Vikas,Mumbai,6,2750,2026-09-04
+1006,Vikas,Mumbai,6,2750,2026-09-04
+1007,Neha,Thane,0,2100,2026-09-05
+1008,Rohan,Pune,abc,1950,2026-09-05
+1009,Kiran,Nashik,8,wrong,2026-09-06
+1010,Pooja,Mumbai,5,2300,2026-09-06
+1011,Arjun,Pune,50,28000,2026-09-07
+BAD_ID,Meera,Nagpur,4,1700,2026-09-07
+1013,,Thane,,1900,2026-09-08
+1014,Sahil,Mumbai,3,1650,2026-09-08

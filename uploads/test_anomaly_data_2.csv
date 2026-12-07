@@ -1,0 +1,11 @@
+Employee_ID,Name,Department,Salary,Quantity,City
+201,Arjun,IT,45000,2,Pune
+202,Meera,HR,38000,1,Mumbai
+203,Kunal,Finance,52000,3,Nashik
+204,Pooja,IT,47000,2,Pune
+205,Dev,HR,41000,xyz,Mumbai
+206,Isha,Finance,49000,1,Nashik
+207,Riya,IT,9999999,2,Pune
+208,Om,HR,39500,0,Mumbai
+209,Tanvi,Finance,,2,Nashik
+210,7500,IT,46000,2,Pune

@@ -1,0 +1,8 @@
+customer_id,customer_name,product,quantity,price
+C101,Aarav,Laptop,2,55000
+C102,,Mouse,5,450
+C103,Diya,,3,1200
+C104,Rohan,Keyboard,,1500
+C105,Meera,Monitor,1,
+C106,NULL,USB Cable,4,250
+C107,Kabir,Headphones,2,1800

@@ -1,0 +1,16 @@
+services:
+  shdw:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      SHDW_HOST: 0.0.0.0
+      SHDW_PORT: 8000
+      SHDW_DB_PATH: /app/state/shdw_app.db
+    volumes:
+      - shdw_state:/app/state
+      - ./uploads:/app/uploads
+      - ./backups:/app/backups
+    restart: unless-stopped
+volumes:
+  shdw_state:

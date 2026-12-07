@@ -1,0 +1,31 @@
+customer_id,customer_name,product,quantity,price
+C501,Aarav,Laptop,1,55000
+C502,Diya,Mouse,3,450
+C503,Rohan,Keyboard,2,1500
+C504,Meera,Monitor,1,12000
+C505,Kabir,USB Cable,5,250
+C506,Isha,Headphones,2,1800
+C507,Anaya,Webcam,1,3200
+C508,Vihaan,Laptop Stand,2,900
+C509,Sara,SSD,1,6500
+C510,Reyansh,Router,1,2400
+C511,Aditi,Mouse Pad,4,300
+C512,Arjun,Microphone,1,4200
+C513,Nisha,Keyboard,1,1800
+C514,Dev,Monitor,2,11500
+C515,Myra,USB Hub,2,850
+C516,Ishaan,Laptop,1,62000
+C517,Tara,Webcam,2,2800
+C518,Neil,SSD,2,5900
+C519,Pihu,Headphones,1,2100
+C520,Om,Router,2,2200
+C521,Saanvi,Mouse,6,400
+C522,Kian,Keyboard,1,1600
+C523,Avni,Monitor,1,13500
+C524,Dhruv,USB Cable,8,200
+C525,Riya,Microphone,1,3900
+C526,Atharv,Laptop Stand,3,850
+C527,Mira,SSD,1,7200
+C528,Yash,Mouse Pad,5,250
+C529,Aanya,USB Hub,1,950
+C530,Ved,Webcam,1,3500
